@@ -93,22 +93,7 @@ A modern, sporty, and professional single-page website showcasing the Toyota Sup
 - **Brand consistency**: Toyota Supra red (#DC2626) used throughout
 - **User experience**: Smooth, intuitive navigation and interactions
 
-## 🚦 How to Run
 
-1. Ensure you have Python installed on your system
-2. Open terminal/command prompt in the project directory
-3. Run: `python -m http.server 8000`
-4. Open your browser and navigate to: `http://localhost:8000`
-5. Enjoy the Toyota Supra experience! 🏁
-
-## 📁 File Structure
-
-```
-Toyota Supra/
-├── index.html          # Main HTML file with all sections
-├── script.js           # JavaScript animations and interactions
-└── README.md          # This documentation file
-```
 
 ## 🏎️ Performance Features Highlighted
 
@@ -128,17 +113,6 @@ Toyota Supra/
 7. **Gallery scrolling**: Smooth horizontal navigation
 8. **Footer animations**: Social icon bounces and slide-up effects
 
-## 🔧 Customization
 
-The website uses CSS custom properties and Tailwind configuration for easy customization:
-- Colors can be modified in the Tailwind config
-- Animations can be adjusted in the CSS and JavaScript files
-- Content is easily editable in the HTML structure
-
-## 🏆 Credits
-
-Created as a modern interpretation of Toyota Supra's legacy, combining cutting-edge web technologies with the iconic sports car's spirit of performance and precision.
-
----
 
 **Ready to unleash the Supra legacy? Start your engines! 🏁**
