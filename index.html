@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Toyota Supra - Unleash the Legacy</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'supra-red': '#DC2626',
+                        'supra-dark': '#0F0F0F',
+                        'supra-gray': '#1F1F1F'
+                    },
+                    fontFamily: {
+                        'supra': ['Arial', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;400;500;600;700&display=swap');
+        
+        .font-orbitron { font-family: 'Orbitron', monospace; }
+        .font-rajdhani { font-family: 'Rajdhani', sans-serif; }
+        
+        .hero-bg {
+            background: linear-gradient(rgba(15, 15, 15, 0.4), rgba(15, 15, 15, 0.6)), url('https://images.unsplash.com/photo-1627008119193-58dc96b6c1a6?w=1920&auto=format&fit=crop&q=80&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8M3x8dG95b3RhJTIwc3VwcmF8ZW58MHx8MHx8fDA%3D');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+        
+        .car-rotate {
+            transition: transform 0.3s ease;
+        }
+        
+        .car-rotate:hover {
+            transform: rotateY(15deg) scale(1.05);
+        }
+        
+        .glow-effect {
+            text-shadow: 0 0 20px rgba(220, 38, 38, 0.5);
+        }
+        
+        .speed-streak {
+            background: linear-gradient(90deg, transparent, rgba(220, 38, 38, 0.3), transparent);
+        }
+        
+        .parallax {
+            transform-style: preserve-3d;
+        }
+        
+        .scroll-reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s ease;
+        }
+        
+        .scroll-reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .slide-in-left {
+            opacity: 0;
+            transform: translateX(-50px);
+            transition: all 0.8s ease;
+        }
+        
+        .slide-in-left.active {
+            opacity: 1;
+            transform: translateX(0);
+        }
+        
+        .pulse-red {
+            animation: pulseRed 2s infinite;
+        }
+        
+        @keyframes pulseRed {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(220, 38, 38, 0.7); }
+            50% { box-shadow: 0 0 0 20px rgba(220, 38, 38, 0); }
+        }
+        
+        .ripple {
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .ripple::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.3);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+        
+        .ripple:active::after {
+            width: 300px;
+            height: 300px;
+        }
+    </style>
+</head>
+<body class="bg-supra-dark text-white font-rajdhani overflow-x-hidden">
+    
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full z-50 bg-supra-dark/90 backdrop-blur-sm transition-all duration-300" id="navbar">
+        <div class="container mx-auto px-4 py-4 flex justify-between items-center">
+            <div class="flex items-center space-x-2">
+                <img src="https://logos-world.net/wp-content/uploads/2020/04/Toyota-Logo.png" alt="Toyota" class="h-8 w-auto">
+                <span class="font-orbitron font-bold text-xl text-supra-red">SUPRA</span>
+            </div>
+            <ul class="hidden md:flex space-x-8 font-medium" id="mobile-menu">
+                <li><a href="#hero" class="hover:text-supra-red transition-colors">Home</a></li>
+                <li><a href="#about" class="hover:text-supra-red transition-colors">About</a></li>
+                <li><a href="#models" class="hover:text-supra-red transition-colors">Models</a></li>
+                <li><a href="#performance" class="hover:text-supra-red transition-colors">Performance</a></li>
+                <li><a href="#gallery" class="hover:text-supra-red transition-colors">Gallery</a></li>
+                <li><a href="#booking" class="hover:text-supra-red transition-colors">Book Drive</a></li>
+            </ul>
+            <button class="md:hidden text-white hover:text-supra-red transition-colors p-2" id="mobile-menu-button">
+                <i class="fas fa-bars text-xl"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="hero" class="h-screen flex items-center justify-center hero-bg relative">
+        <div class="text-center z-10">
+            <div class="mb-8 slide-in-left">
+                <img src="https://logos-world.net/wp-content/uploads/2020/04/Toyota-Logo.png" alt="Toyota" class="h-16 w-auto mx-auto mb-4 opacity-0" id="logo">
+            </div>
+            <h1 class="text-6xl md:text-8xl font-orbitron font-bold mb-6 slide-in-left glow-effect" id="hero-title">
+                UNLEASH THE<br><span class="text-supra-red">SUPRA LEGACY</span>
+            </h1>
+            <p class="text-xl md:text-2xl mb-8 slide-in-left font-light" id="hero-subtitle">
+                Precision. Speed. Performance.
+            </p>
+            <button class="bg-supra-red hover:bg-red-700 text-white font-bold py-4 px-8 rounded-full transition-all duration-300 transform hover:scale-105 pulse-red ripple" id="cta-button">
+                EXPLORE SUPRA
+            </button>
+        </div>
+        <div class="absolute bottom-10 left-1/2 transform -translate-x-1/2 animate-bounce">
+            <i class="fas fa-chevron-down text-2xl text-supra-red"></i>
+        </div>
+    </section>
+
+    <!-- About Supra Section -->
+    <section id="about" class="py-20 bg-supra-gray">
+        <div class="container mx-auto px-4">
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div class="scroll-reveal">
+                    <img src="https://images.unsplash.com/photo-1627008119193-58dc96b6c1a6?w=800&auto=format&fit=crop&q=80&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8M3x8dG95b3RhJTIwc3VwcmF8ZW58MHx8MHx8fDA%3D" 
+                         alt="Toyota Supra MK5" 
+                         class="w-full rounded-lg car-rotate">
+                </div>
+                <div class="scroll-reveal">
+                    <h2 class="text-5xl font-orbitron font-bold mb-6 text-supra-red">SUPRA HERITAGE</h2>
+                    <p class="text-lg mb-6 leading-relaxed">
+                        Since 1978, Supra has defined the spirit of sports cars. Born from Toyota's racing DNA, 
+                        the Supra represents the perfect fusion of Japanese engineering precision and raw performance.
+                    </p>
+                    <p class="text-lg mb-8 leading-relaxed">
+                        Each generation pushes the boundaries of what's possible, delivering an uncompromising 
+                        driving experience that transforms every journey into an adventure.
+                    </p>
+                    <div class="grid grid-cols-3 gap-4 text-center">
+                        <div class="scroll-reveal">
+                            <div class="text-3xl font-bold text-supra-red">45+</div>
+                            <div class="text-sm">Years Legacy</div>
+                        </div>
+                        <div class="scroll-reveal">
+                            <div class="text-3xl font-bold text-supra-red">382</div>
+                            <div class="text-sm">Horsepower</div>
+                        </div>
+                        <div class="scroll-reveal">
+                            <div class="text-3xl font-bold text-supra-red">4.1s</div>
+                            <div class="text-sm">0-60 MPH</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Models Section -->
+    <section id="models" class="py-20 bg-supra-dark">
+        <div class="container mx-auto px-4">
+            <h2 class="text-5xl font-orbitron font-bold text-center mb-16 text-supra-red scroll-reveal">FEATURED MODELS</h2>
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- GR Supra -->
+                <div class="bg-supra-gray rounded-lg p-6 hover:transform hover:scale-105 transition-all duration-300 scroll-reveal group">
+                    <img src="https://images.unsplash.com/photo-1627008119193-58dc96b6c1a6?w=600&auto=format&fit=crop&q=80&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8M3x8dG95b3RhJTIwc3VwcmF8ZW58MHx8MHx8fDA%3D" 
+                         alt="GR Supra 3.0 - Twin Turbo" 
+                         class="w-full h-48 object-cover rounded-lg mb-4">
+                    <h3 class="text-2xl font-bold mb-2 text-supra-red">GR Supra 3.0</h3>
+                    <p class="text-gray-300 mb-4">The flagship model featuring a 3.0L twin-turbo inline-6 engine delivering 382 horsepower.</p>
+                    <ul class="text-sm text-gray-400 mb-6 space-y-1">
+                        <li>• 3.0L Twin-Turbo I6</li>
+                        <li>• 382 HP / 368 lb-ft</li>
+                        <li>• 0-60 mph in 4.1s</li>
+                        <li>• 8-speed automatic</li>
+                    </ul>
+                    <button class="w-full bg-supra-red hover:bg-red-700 text-white font-bold py-2 px-4 rounded transition-colors group-hover:bg-red-600">
+                        Learn More
+                    </button>
+                </div>
+
+                <!-- GR Supra 2.0 -->
+                <div class="bg-supra-gray rounded-lg p-6 hover:transform hover:scale-105 transition-all duration-300 scroll-reveal group">
+                    <img src="https://images.unsplash.com/photo-1627008119017-f89d9704a799?w=600&auto=format&fit=crop&q=80&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8dG95b3RhJTIwc3VwcmF8ZW58MHx8MHx8fDA%3D" 
+                         alt="GR Supra 2.0 - Pure Performance" 
+                         class="w-full h-48 object-cover rounded-lg mb-4">
+                    <h3 class="text-2xl font-bold mb-2 text-supra-red">GR Supra 2.0</h3>
+                    <p class="text-gray-300 mb-4">Pure driving dynamics with a 2.0L turbo engine focused on precision and agility.</p>
+                    <ul class="text-sm text-gray-400 mb-6 space-y-1">
+                        <li>• 2.0L Turbo I4</li>
+                        <li>• 255 HP / 295 lb-ft</li>
+                        <li>• 0-60 mph in 5.0s</li>
+                        <li>• 8-speed automatic</li>
+                    </ul>
+                    <button class="w-full bg-supra-red hover:bg-red-700 text-white font-bold py-2 px-4 rounded transition-colors group-hover:bg-red-600">
+                        Learn More
+                    </button>
+                </div>
+
+                <!-- Special Edition -->
+                <div class="bg-supra-gray rounded-lg p-6 hover:transform hover:scale-105 transition-all duration-300 scroll-reveal group">
+                    <img src="https://images.unsplash.com/photo-1627008119017-f89d9704a799?w=600&auto=format&fit=crop&q=80&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8dG95b3RhJTIwc3VwcmF8ZW58MHx8MHx8fDA%3D" 
+                         alt="Supra A91-CF Edition - Carbon Fiber" 
+                         class="w-full h-48 object-cover rounded-lg mb-4">
+                    <h3 class="text-2xl font-bold mb-2 text-supra-red">A91-CF Edition</h3>
+                    <p class="text-gray-300 mb-4">Limited edition with carbon fiber components and exclusive performance upgrades.</p>
+                    <ul class="text-sm text-gray-400 mb-6 space-y-1">
+                        <li>• Carbon Fiber Hood</li>
+                        <li>• Exclusive Interior</li>
+                        <li>• Performance Package</li>
+                        <li>• Limited Production</li>
+                    </ul>
+                    <button class="w-full bg-supra-red hover:bg-red-700 text-white font-bold py-2 px-4 rounded transition-colors group-hover:bg-red-600">
+                        Learn More
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Performance & Technology Section -->
+    <section id="performance" class="py-20 bg-supra-dark relative overflow-hidden">
+        <div class="speed-streak absolute inset-0 opacity-20"></div>
+        <div class="container mx-auto px-4 relative z-10">
+            <h2 class="text-5xl font-orbitron font-bold text-center mb-16 text-supra-red scroll-reveal glow-effect">
+                PERFORMANCE & TECHNOLOGY
+            </h2>
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <div class="text-center scroll-reveal">
+                    <div class="bg-supra-gray p-6 rounded-lg hover:bg-supra-red/10 transition-colors">
+                        <i class="fas fa-tachometer-alt text-4xl text-supra-red mb-4"></i>
+                        <h3 class="text-xl font-bold mb-2">382 Horsepower</h3>
+                        <p class="text-gray-400">Twin-turbo inline-6 engine delivering exceptional power</p>
+                    </div>
+                </div>
+                <div class="text-center scroll-reveal">
+                    <div class="bg-supra-gray p-6 rounded-lg hover:bg-supra-red/10 transition-colors">
+                        <i class="fas fa-wind text-4xl text-supra-red mb-4"></i>
+                        <h3 class="text-xl font-bold mb-2">Aerodynamics</h3>
+                        <p class="text-gray-400">Advanced aerodynamic design for optimal performance</p>
+                    </div>
+                </div>
+                <div class="text-center scroll-reveal">
+                    <div class="bg-supra-gray p-6 rounded-lg hover:bg-supra-red/10 transition-colors">
+                        <i class="fas fa-cog text-4xl text-supra-red mb-4"></i>
+                        <h3 class="text-xl font-bold mb-2">Turbo Engine</h3>
+                        <p class="text-gray-400">BMW-sourced twin-scroll turbocharger technology</p>
+                    </div>
+                </div>
+                <div class="text-center scroll-reveal">
+                    <div class="bg-supra-gray p-6 rounded-lg hover:bg-supra-red/10 transition-colors">
+                        <i class="fas fa-mobile-alt text-4xl text-supra-red mb-4"></i>
+                        <h3 class="text-xl font-bold mb-2">Smart Tech</h3>
+                        <p class="text-gray-400">8.8" touchscreen with wireless connectivity</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Video Showcase Section -->
+    <section id="video" class="py-20 bg-supra-gray">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl md:text-5xl font-orbitron font-bold text-center mb-8 md:mb-16 text-supra-red scroll-reveal">
+                EXPERIENCE THE THRILL
+            </h2>
+            <div class="max-w-6xl mx-auto">
+                <div class="relative bg-supra-dark rounded-lg overflow-hidden scroll-reveal group">
+                    <!-- Responsive Video Container -->
+                    <div class="aspect-video w-full relative">
+                        <!-- Video Element -->
+                        <video 
+                            class="w-full h-full object-cover" 
+                            id="supra-video"
+                            poster="https://images.unsplash.com/photo-1627008119193-58dc96b6c1a6?w=1920&auto=format&fit=crop&q=80&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8M3x8dG95b3RhJTIwc3VwcmF8ZW58MHx8MHx8fDA%3D"
+                            preload="metadata"
+                            muted
+                            loop>
+                            <source src="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4" type="video/mp4">
+                            <source src="https://sample-videos.com/zip/10/mp4/SampleVideo_1280x720_1mb.mp4" type="video/mp4">
+                            <!-- Fallback for unsupported browsers -->
+                            Your browser does not support the video tag.
+                        </video>
+                        
+                        <!-- Video Controls Overlay -->
+                        <div class="absolute inset-0 bg-gradient-to-t from-supra-dark/70 via-transparent to-supra-dark/30 flex items-center justify-center transition-opacity duration-300" id="video-overlay">
+                            <!-- Play Button -->
+                            <button class="play-button bg-supra-red hover:bg-red-700 rounded-full p-4 md:p-6 lg:p-8 transition-all transform hover:scale-110 pulse-red group-hover:scale-105" id="video-play-btn">
+                                <i class="fas fa-play text-2xl md:text-3xl lg:text-4xl ml-1 text-white" id="play-icon"></i>
+                            </button>
+                        </div>
+                        
+                        <!-- Video Progress Bar -->
+                        <div class="absolute bottom-0 left-0 right-0 h-1 bg-supra-dark/50 hidden" id="progress-container">
+                            <div class="h-full bg-supra-red transition-all duration-100" id="progress-bar" style="width: 0%"></div>
+                        </div>
+                        
+                        <!-- Video Controls -->
+                        <div class="absolute bottom-4 left-4 right-4 flex items-center justify-between text-white opacity-0 transition-opacity duration-300" id="video-controls">
+                            <div class="flex items-center space-x-2 md:space-x-4">
+                                <button class="hover:text-supra-red transition-colors" id="play-pause-btn">
+                                    <i class="fas fa-pause text-sm md:text-base"></i>
+                                </button>
+                                <span class="text-xs md:text-sm font-mono" id="video-time">0:00 / 0:00</span>
+                            </div>
+                            <div class="flex items-center space-x-2 md:space-x-4">
+                                <button class="hover:text-supra-red transition-colors" id="volume-btn">
+                                    <i class="fas fa-volume-up text-sm md:text-base"></i>
+                                </button>
+                                <button class="hover:text-supra-red transition-colors" id="fullscreen-btn">
+                                    <i class="fas fa-expand text-sm md:text-base"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Video Info -->
+                    <div class="absolute bottom-4 left-4 right-4 text-white opacity-0 transition-opacity duration-300" id="video-info">
+                        <h3 class="text-lg md:text-xl lg:text-2xl font-bold mb-2 font-orbitron">Supra Performance Showcase</h3>
+                        <p class="text-sm md:text-base text-gray-300">Watch the GR Supra unleash its full potential - raw power, precision engineering, and pure driving excitement</p>
+                    </div>
+                </div>
+                
+                <!-- Video Stats -->
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-8 mt-8 scroll-reveal">
+                    <div class="text-center">
+                        <div class="text-2xl md:text-3xl font-bold text-supra-red font-orbitron">382</div>
+                        <div class="text-sm md:text-base text-gray-400">Horsepower</div>
+                    </div>
+                    <div class="text-center">
+                        <div class="text-2xl md:text-3xl font-bold text-supra-red font-orbitron">4.1s</div>
+                        <div class="text-sm md:text-base text-gray-400">0-60 MPH</div>
+                    </div>
+                    <div class="text-center">
+                        <div class="text-2xl md:text-3xl font-bold text-supra-red font-orbitron">155</div>
+                        <div class="text-sm md:text-base text-gray-400">MPH Top Speed</div>
+                    </div>
+                    <div class="text-center">
+                        <div class="text-2xl md:text-3xl font-bold text-supra-red font-orbitron">50:50</div>
+                        <div class="text-sm md:text-base text-gray-400">Weight Distribution</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section id="gallery" class="py-20 bg-supra-dark">
+        <div class="container mx-auto px-4">
+            <h2 class="text-5xl font-orbitron font-bold text-center mb-16 text-supra-red scroll-reveal">GALLERY</h2>
+            <div class="overflow-x-auto">
+                <div class="flex space-x-4 pb-4" style="width: max-content;">
+                    <div class="w-80 h-60 bg-supra-gray rounded-lg overflow-hidden scroll-reveal">
+                        <img src="https://images.unsplash.com/photo-1627008119193-58dc96b6c1a6?w=400&auto=format&fit=crop&q=80&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8M3x8dG95b3RhJTIwc3VwcmF8ZW58MHx8MHx8fDA%3D" 
+                             alt="Toyota Supra MK5 (2020+) - Modern Era" 
+                             class="w-full h-full object-cover hover:scale-110 transition-transform duration-300">
+                    </div>
+                    <div class="w-80 h-60 bg-supra-gray rounded-lg overflow-hidden scroll-reveal">
+                        <img src="https://images.unsplash.com/photo-1627008119017-f89d9704a799?w=400&auto=format&fit=crop&q=80&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8dG95b3RhJTIwc3VwcmF8ZW58MHx8MHx8fDA%3D" 
+                             alt="Toyota Supra MK4 (1993-2002) - Legend" 
+                             class="w-full h-full object-cover hover:scale-110 transition-transform duration-300">
+                    </div>
+                    <div class="w-80 h-60 bg-supra-gray rounded-lg overflow-hidden scroll-reveal">
+                        <img src="https://images.unsplash.com/photo-1627008119193-58dc96b6c1a6?w=400&auto=format&fit=crop&q=80&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8M3x8dG95b3RhJTIwc3VwcmF8ZW58MHx8MHx8fDA%3D" 
+                             alt="Toyota Supra MK3 (1986-1993) - Classic" 
+                             class="w-full h-full object-cover hover:scale-110 transition-transform duration-300">
+                    </div>
+                    <div class="w-80 h-60 bg-supra-gray rounded-lg overflow-hidden scroll-reveal">
+                        <img src="https://images.unsplash.com/photo-1627008119017-f89d9704a799?w=400&auto=format&fit=crop&q=80&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8dG95b3RhJTIwc3VwcmF8ZW58MHx8MHx8fDA%3D" 
+                             alt="Toyota Supra MK2 (1981-1986) - Heritage" 
+                             class="w-full h-full object-cover hover:scale-110 transition-transform duration-300">
+                    </div>
+                    <div class="w-80 h-60 bg-supra-gray rounded-lg overflow-hidden scroll-reveal">
+                        <img src="https://images.unsplash.com/photo-1627008119193-58dc96b6c1a6?w=400&auto=format&fit=crop&q=80&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8M3x8dG95b3RhJTIwc3VwcmF8ZW58MHx8MHx8fDA%3D" 
+                             alt="Toyota Supra MK5 Racing - Track Beast" 
+                             class="w-full h-full object-cover hover:scale-110 transition-transform duration-300">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Book a Test Drive Section -->
+    <section id="booking" class="py-20 bg-supra-gray relative">
+        <div class="absolute inset-0 opacity-10">
+            <img src="https://images.unsplash.com/photo-1627008119193-58dc96b6c1a6?w=1200&auto=format&fit=crop&q=80&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8M3x8dG95b3RhJTIwc3VwcmF8ZW58MHx8MHx8fDA%3D" 
+                 alt="Supra Silhouette" 
+                 class="w-full h-full object-cover">
+        </div>
+        <div class="container mx-auto px-4 relative z-10">
+            <h2 class="text-5xl font-orbitron font-bold text-center mb-16 text-supra-red scroll-reveal">
+                BOOK A TEST DRIVE
+            </h2>
+            <div class="max-w-2xl mx-auto">
+                <form class="space-y-6 scroll-reveal" id="booking-form">
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div>
+                            <input type="text" 
+                                   placeholder="Full Name" 
+                                   class="w-full bg-supra-dark border border-gray-600 rounded-lg px-4 py-3 focus:border-supra-red focus:outline-none transition-colors"
+                                   required>
+                        </div>
+                        <div>
+                            <input type="email" 
+                                   placeholder="Email Address" 
+                                   class="w-full bg-supra-dark border border-gray-600 rounded-lg px-4 py-3 focus:border-supra-red focus:outline-none transition-colors"
+                                   required>
+                        </div>
+                    </div>
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div>
+                            <input type="tel" 
+                                   placeholder="Phone Number" 
+                                   class="w-full bg-supra-dark border border-gray-600 rounded-lg px-4 py-3 focus:border-supra-red focus:outline-none transition-colors"
+                                   required>
+                        </div>
+                        <div>
+                            <select class="w-full bg-supra-dark border border-gray-600 rounded-lg px-4 py-3 focus:border-supra-red focus:outline-none transition-colors">
+                                <option>Preferred Model</option>
+                                <option>GR Supra 3.0</option>
+                                <option>GR Supra 2.0</option>
+                                <option>A91-CF Edition</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div>
+                        <input type="date" 
+                               class="w-full bg-supra-dark border border-gray-600 rounded-lg px-4 py-3 focus:border-supra-red focus:outline-none transition-colors">
+                    </div>
+                    <div class="text-center">
+                        <button type="submit" 
+                                class="bg-supra-red hover:bg-red-700 text-white font-bold py-4 px-12 rounded-full transition-all duration-300 transform hover:scale-105 ripple">
+                            BOOK NOW
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-supra-dark py-12 border-t border-supra-gray">
+        <div class="container mx-auto px-4">
+            <div class="text-center scroll-reveal">
+                <div class="flex justify-center items-center space-x-4 mb-6">
+                    <img src="https://logos-world.net/wp-content/uploads/2020/04/Toyota-Logo.png" alt="Toyota" class="h-8 w-auto">
+                    <span class="font-orbitron font-bold text-xl text-supra-red">SUPRA</span>
+                </div>
+                <nav class="mb-6">
+                    <ul class="flex justify-center space-x-8 text-sm">
+                        <li><a href="#hero" class="hover:text-supra-red transition-colors">Home</a></li>
+                        <li><a href="#models" class="hover:text-supra-red transition-colors">Models</a></li>
+                        <li><a href="#performance" class="hover:text-supra-red transition-colors">Performance</a></li>
+                        <li><a href="#booking" class="hover:text-supra-red transition-colors">Contact</a></li>
+                    </ul>
+                </nav>
+                <div class="flex justify-center space-x-6 mb-6">
+                    <a href="#" class="text-gray-400 hover:text-supra-red transition-colors transform hover:scale-110">
+                        <i class="fab fa-youtube text-2xl"></i>
+                    </a>
+                    <a href="#" class="text-gray-400 hover:text-supra-red transition-colors transform hover:scale-110">
+                        <i class="fab fa-instagram text-2xl"></i>
+                    </a>
+                    <a href="#" class="text-gray-400 hover:text-supra-red transition-colors transform hover:scale-110">
+                        <i class="fab fa-twitter text-2xl"></i>
+                    </a>
+                    <a href="#" class="text-gray-400 hover:text-supra-red transition-colors transform hover:scale-110">
+                        <i class="fab fa-facebook text-2xl"></i>
+                    </a>
+                </div>
+                <p class="text-gray-400 text-sm">
+                    © 2025 Toyota Supra – All Rights Reserved.
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
